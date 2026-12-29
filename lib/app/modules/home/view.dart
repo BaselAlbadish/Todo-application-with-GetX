@@ -86,14 +86,14 @@ class HomePage extends GetView<HomeController> {
             ),
           );
         },
-        onAccept: (Task task) {
-          controller.deleteTask(task);
+        onAcceptWithDetails: (details) {
+          controller.deleteTask(details.data);
           EasyLoading.showSuccess("Delete Success");
         },
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar: Theme(
-        data: ThemeData(
+        data: Theme.of(context).copyWith(
           splashColor: Colors.transparent,
           highlightColor: Colors.transparent,
         ),
@@ -131,13 +131,10 @@ _appBar() {
       onTap: () {
         ThemesServices().switchTheme();
       },
-      child: Icon(
-        Icons.nightlight_round,
-        size: 20.0.wp,
-      ),
+      child: const Icon(Icons.nightlight_round),
     ),
     actions: [
-      Icon(Icons.person),
+      const Icon(Icons.person),
       SizedBox(
         width: 20.0.wp,
       )

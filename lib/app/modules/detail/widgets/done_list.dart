@@ -31,7 +31,7 @@ class DoneList extends StatelessWidget {
                         direction: DismissDirection.endToStart,
                         onDismissed: (_) => homeCtrl.deleteDoneTodo(element),
                         background: Container(
-                          color: Colors.red.withOpacity(0.8),
+                          color: Colors.red.withValues(alpha: 0.8),
                           alignment: Alignment.centerRight,
                           child: Padding(
                             padding: EdgeInsets.only(right: 5.0.wp),

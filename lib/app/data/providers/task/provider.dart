@@ -16,7 +16,6 @@ class TaskProvider {
   }
 
   void writeTasks(List<Task> tasks) {
-    // it will use toJson method {~~maybe}
     _storage.write(taskKey, jsonEncode(tasks));
   }
 }

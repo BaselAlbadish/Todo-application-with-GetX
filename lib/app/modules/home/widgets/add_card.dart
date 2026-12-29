@@ -100,7 +100,7 @@ class AddCard extends StatelessWidget {
                         ),
                         minimumSize: const Size(150, 40),
                       ),
-                      child: Text("Confirm"),
+                      child: const Text("Confirm"),
                     )
                   ],
                 ),

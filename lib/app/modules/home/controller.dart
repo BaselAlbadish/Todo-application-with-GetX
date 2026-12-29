@@ -22,7 +22,6 @@ class HomeController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    // NOTE: This is NEW!
     tasks.assignAll(taskRepository.readTasks());
     ever(tasks, (_) => taskRepository.writeTasks(tasks));
   }
@@ -64,7 +63,6 @@ class HomeController extends GetxController {
   }
 
   bool addTask(Task task) {
-    // Thanks to equatable package
     if (tasks.contains(task)) {
       return false;
     }
@@ -73,7 +71,6 @@ class HomeController extends GetxController {
   }
 
   void deleteTask(Task task) {
-    // NOTE: It is valid because we have implemented equatable
     tasks.remove(task);
   }
 
@@ -133,12 +130,11 @@ class HomeController extends GetxController {
   void deleteDoneTodo(dynamic doneTodo) {
     int index = doneTodos.indexWhere((element) => mapEquals(doneTodo, element));
     doneTodos.removeAt(index);
-    // doneTodos.remove(doneTodo);
     doneTodos.refresh();
   }
 
   bool isTodoEmpty(Task task) {
-    return task.todos == null && task.todos!.isEmpty;
+    return task.todos == null || task.todos!.isEmpty;
   }
 
   int getDoneTodo(Task task) {

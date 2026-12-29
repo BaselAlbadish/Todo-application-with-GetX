@@ -41,7 +41,6 @@ class DoingList extends StatelessWidget {
                           width: 20,
                           height: 20,
                           child: Checkbox(
-                            fillColor: MaterialStateColor.resolveWith((states) => Colors.grey),
                             value: element['done'],
                             onChanged: (value) {
                               homeCtrl.doneTodo(element['title']);

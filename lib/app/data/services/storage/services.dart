@@ -8,12 +8,10 @@ class StorageService extends GetxService {
 
   Future<StorageService> init() async {
     _box = GetStorage();
-    // await _box.write(taskKey, []);
     await _box.writeIfNull(taskKey, []);
     return this;
   }
 
-  // NOTE: Generic type
   T read<T>(String key) {
     return _box.read(key);
   }

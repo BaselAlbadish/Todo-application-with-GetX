@@ -90,7 +90,7 @@ class DetailPage extends StatelessWidget {
                           padding: 0,
                           selectedGradientColor:
                               LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [
-                            color.withOpacity(0.5),
+                            color.withValues(alpha: 0.5),
                             color,
                           ]),
                           unselectedGradientColor: LinearGradient(

@@ -9,6 +9,7 @@ import 'app/modules/home/binding.dart';
 import 'app/modules/home/view.dart';
 
 void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   await GetStorage.init();
   await Get.putAsync(() => StorageService().init());
   runApp(const MyApp());

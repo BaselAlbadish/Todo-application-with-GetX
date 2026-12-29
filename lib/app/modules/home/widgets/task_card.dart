@@ -26,9 +26,9 @@ class TaskCard extends StatelessWidget {
         width: squareWidth / 2,
         height: squareWidth / 2,
         margin: EdgeInsets.all(3.0.wp),
-        decoration: BoxDecoration(color: Colors.white, boxShadow: [
+        decoration: BoxDecoration(color: Theme.of(context).cardColor, boxShadow: [
           BoxShadow(
-            color: Colors.grey.shade300,
+            color: Colors.black12,
             blurRadius: 7,
             offset: const Offset(0, 7),
           ),
@@ -42,7 +42,7 @@ class TaskCard extends StatelessWidget {
               size: 5,
               padding: 0,
               selectedGradientColor: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [
-                color.withOpacity(0.5),
+                color.withValues(alpha: 0.5),
                 color,
               ]),
               unselectedGradientColor: const LinearGradient(
@@ -68,7 +68,7 @@ class TaskCard extends StatelessWidget {
                   SizedBox(height: 2.0.wp),
                   Text(
                     "${task.todos?.length ?? 0} Task",
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       color: Colors.grey,
                     ),

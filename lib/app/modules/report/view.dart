@@ -18,7 +18,7 @@ class Report extends StatelessWidget {
           var createdTasks = homeCtrl.getTotalTask();
           var completedTasks = homeCtrl.getTotalDoneTask();
           var liveTasks = createdTasks - completedTasks;
-          var percent = (completedTasks / createdTasks * 100).toString();
+          var percent = createdTasks == 0 ? 0 : (completedTasks / createdTasks * 100).round();
           return ListView(
             children: [
               Padding(
@@ -76,7 +76,7 @@ class Report extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          "${createdTasks == 0 ? 0 : percent} %",
+                          "$percent %",
                           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.0.sp),
                         ),
                         SizedBox(height: 1.0.wp),
